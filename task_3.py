@@ -129,123 +129,21 @@ print(f"Removed item: {removed_item}")
 print(f"Remaining list: {names}")   
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+'''30. Create a list containing Raju, Ram, and Anita. Use pop() with
+    no index. Display the removed item and the remaining list.'''
+
+names = ["Raju", "Ram", "Anita"]
+removed_item = names.pop()  
+print(f"Removed item: {removed_item}")
+print(f"Remaining list: {names}")   
+
+'''31. Create a list containing Raju, Ram, Anita, and Arun. Use one
+    del statement with a slice to delete the first two names.
+    Display the remaining list.'''
+
+names = ["Raju", "Ram", "Anita", "Arun"]
+del names[0:2]      
+print(names)
 
 
 
