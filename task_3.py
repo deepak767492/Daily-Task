@@ -145,6 +145,60 @@ names = ["Raju", "Ram", "Anita", "Arun"]
 del names[0:2]      
 print(names)
 
+'''32. Create a list with three names. Empty it using clear(), then
+    display the list and its length.'''
+
+names = ["Raju", "Ram", "Anita"]
+names.clear()       
+print(names)
+print(f"Length of the list: {len(names)}")
+
+'''Topic 3 — Tuples: Creation, Reading, and Immutability'''
+
+'''33. Store 1920 and 1080 in a tuple. Display the type, the first
+    value, the last value, and the length.'''
+
+resolution = (1920, 1080)
+print(f"Type: {type(resolution)}")
+print(f"First value: {resolution[0]}")
+print(f"Last value: {resolution[-1]}")
+print(f"Length: {len(resolution)}")
+
+'''34. Create a tuple containing 1920, 1080, and 60. Display the
+    second value and a slice containing the first two values.'''
+
+resolution = (1920, 1080, 60)
+print(f"Second value: {resolution[1]}")         
+print(f"Slice of first two values: {resolution[0:2]}")
+
+'''35. Use a tuple containing 80, 90, 80, and 75. Count how often
+    80 appears and find the index of its first occurrence.'''
+
+marks = (80, 90, 80, 75)
+count_80 = marks.count(80)      
+first_index_80 = marks.index(80)
+print(f"Count of 80: {count_80}")
+print(f"Index of first occurrence of 80: {first_index_80}")
+
+'''36. Create a tuple containing only the score 80. Display the
+    tuple and its type.'''
+
+single_score = (80,)
+print(f"Tuple: {single_score}")     
+print(f"Type: {type(single_score)}")
+
+
+'''37. Start with a tuple containing 70, 85, and 90. Create a new
+    tuple with the first score corrected to 75 and the other
+    scores in the same order. Display both tuples.'''
+
+original_scores = (70, 85, 90)
+corrected_scores = (75,) + original_scores[1:]
+print(f"Original tuple: {original_scores}")
+print(f"Corrected tuple: {corrected_scores}")
+
+
+
 
 
 
