@@ -38,3 +38,48 @@ print(type(b))
 
 '''5. A shop has 8 notebooks in stock, and a customer wants 10.
    Display whether the stock is enough to fill the order.'''
+
+stock = 8
+custmer_want = 10
+
+if 8 >= 10:
+    print("fill the order")
+
+else :
+    print("stock is not enough")
+
+'''6. Two boxes each weigh 5 kg. Display whether their weights are
+   equal and whether their weights are different.'''
+
+box1 = 5
+box2 = 5
+
+if box1 == box2:
+    print("weights are equal")
+
+else :
+    print("weights are different")
+    
+'''7. A file is 12 MB. The upload limit is 12 MB. Display whether the
+   file size is within the limit, including the limit itself.'''
+
+file_size = 12
+upload_size = 12
+
+if file_size >= upload_size :
+    print("file size is within the limit")
+
+else :
+    print("including the limit itself")
+
+'''8. Two tasks took 6 seconds and 9 seconds. Display whether the first
+   task took less time and whether the second task took more time.'''
+
+task1 = 6
+task2 = 9
+
+print("Did the first task take less time?", task1 < task2)
+print("Did the second task take more time?", task2 > task1)
+
+
+
