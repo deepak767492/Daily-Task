@@ -81,5 +81,92 @@ task2 = 9
 print("Did the first task take less time?", task1 < task2)
 print("Did the second task take more time?", task2 > task1)
 
+'''Topic 3 — Sequences: Indexing, Slicing, and Length'''
+
+'''9. Store the months May, January, March, and July in that order.
+   Display the list and then display the item at index 2.'''
+
+months = ["May","January","March","July"]
+
+print("months : ",months)
+print("month of index 2",months[2])
+
+'''10. Store 45, 60, 75, 90, and 100 in a list. Use a negative index
+    to display the second-last value.'''
+
+store = [45, 60, 75, 90, 100]
+
+print("store:",store)
+print("the secound-last value in index:",store[-2])
+
+'''11. Store 12, 24, 36, 48, and 60 in a list. Use a slice to display
+    the values from the second through the fourth item.'''
+
+store = [12,24,36,48,60]
+print(store)
+print("Original list:", store)
+print("Sliced list:", store[1:4] )
+
+'''12. Store five city names in a list. Display the number of items
+    and a slice containing every city except the first one.'''
+
+city =  ["Hyderabad", "Mumbai", "Delhi", "Chennai", "Bangalore"]
+
+print("city: ", city)
+print("Number of city: ", len(city))
+print("city except the first one : ",city[1:])
+
+'''Topic 1 — Strings'''
+
+'''13. Use the file name "report.pdf". Display the part before the dot
+    and the three letters after the dot using slices.'''
+
+file_name = "report.pdf"
+print("file name: ",file_name[0:6])
+print("File extension:",file_name[7:10])
+
+'''14. Store "weekly" and "report" as separate strings. Join them with
+    a hyphen between them and display the result.'''
+
+word1 = "weekly"
+word2 = "report"
+
+joining = word1 + "_" + word2
+
+print("joining string:", joining)
+
+'''15. Use the text "The room is blue". Replace "blue" with "green".
+    Save the result separately and display both strings.'''
+
+text = "The room is blue"
+new_text = text.replace("blue","green")
+print("original string:", text)
+print("update string:",new_text)
+
+'''16. Start with the text "cat dog cat". Replace every "cat" with
+    "bird" and display the result.'''
+
+text = "cat dog cat"
+new_text = text.replace("cat","bird")
+print("original string:", text)
+print("update string:",new_text)
+
+'''17. Use the text "internship". Display its second-last character
+    and its total number of characters.'''
+
+text = "internship"
+print(text[-2])
+print(len(text))
+
+'''Topic 2 — List CRUD and Methods'''
+
+'''18. Create a list containing "notes.txt" and "report.pdf". Add
+    "photo.png" at the end and display the resulting list.'''
+
+file = ["notes.txt", "report.pdf"]
+file.append("photo.png")
+print(file)
+
+
 
 
