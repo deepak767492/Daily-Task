@@ -167,6 +167,109 @@ file = ["notes.txt", "report.pdf"]
 file.append("photo.png")
 print(file)
 
+'''19. A queue contains Neha, Kiran, and Asha, in that order.
+    Insert Dev before Kiran and display the resulting queue.'''
 
+queue = ["Neha","kiran","Asha"]
+queue.insert(1,"Dev")
+print("Queue : ", queue)
 
+'''20. One list contains Monday and Tuesday. A second list contains
+    Wednesday and Thursday. Add the days from the second list to
+    the end of the first as separate items in one operation.'''
 
+day1 = ["Monday","Tuesday"]
+day2 = ["Wednesday","Thursday"]
+
+day1.extend(day2)
+
+print("update list",day1)
+
+'''21. A list contains tea, coffee, tea, and juice. Find the first
+    index of tea and count how many times tea appears'''
+
+contains = ["Tea","Coffe","Tea","Juice"]
+print("first index of tea:", contains.index("Tea"))
+print("count how many time tea appears:", contains.count("Tea"))
+
+'''22. A list contains the marks 72, 58, and 86. Correct 58 to 68 by
+    its position and display the list.'''
+marks = [72,58,86]
+marks[1] = 68
+print(marks)
+
+'''23. Store 42, 17, 35, and 60 in a list. Sort it from lowest to
+    highest and display it. Reverse that sorted list and display it.'''
+
+number =  [42,17,35,60]
+number.sort()
+print("lowest to highest:",number)
+
+number.reverse()
+print("reverse number:",number)
+
+'''24. A shopping list contains milk, bread, milk, and eggs. Remove
+    only the first milk by value and display what remains.'''
+
+shoping_list = ["milk","bread","milk","eggs"]
+shoping_list.remove("milk")
+print(shoping_list)
+
+'''25. Store Delhi, Pune, and Kochi in a list. Remove the first city
+    and display both the removed city and the remaining list.'''
+
+city = ["Delhi","Pune","Kochi"]
+
+city_remove = city.pop(0)
+print("city remove",city_remove)
+print(city)
+
+'''26. Store red, blue, green, and yellow in a list. Delete the two
+    middle colours using one del statement and display the list.'''
+
+colours = ["red","blue","green","yellow"]
+del colours[1:3]
+print("reaming colours:", colours)
+
+'''27. Store three file names in a list. Use clear() to empty it,
+    then display the empty list and its length.'''
+
+names = ["Raju","Shyam","Ram"]
+names.clear()
+print(names)
+print(len(names))
+
+'''Topic 3 — Tuples'''
+
+'''28. Store the screen dimensions 1280 and 720 in a tuple. Display
+    its type, the height using a negative index, and its length.'''
+
+dimensions = (1280, 720)
+print(type(dimensions))
+print(dimensions[-1])
+print(len(dimensions))
+
+'''29. Store 12, 15, 12, and 18 in a tuple. Display a slice containing
+    the middle two values. Find the first index of 12 and count
+    how many times it appears.'''
+
+numbers = (12, 15, 12, 18)
+print("middle two value",numbers[1:3])
+print(numbers.index(12))
+print(numbers.count(12))
+
+'''30. Create a one-item tuple containing "Monday". Display the tuple
+    and its type'''
+
+days = ( "monday", )
+print(days)
+print(type(days))
+
+'''31. Store the coordinates 5, 8, and 12 in a tuple. Make a new
+    tuple with the middle value changed to 10. Keep the other
+    entries in the same order and display both tuples.'''
+
+coordinates = (5,8,12)
+new_coordinates = (coordinates[0],10,coordinates[2])
+print(coordinates)
+print(new_coordinates)
