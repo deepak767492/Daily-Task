@@ -244,6 +244,13 @@ else:
     result = "Fail"
 print(result)
 
+pscore = 35
+if pscore >= 40:    
+    result = "Pass"
+else:
+    result = "Fail"
+print(result)
+
 '''18. A list contains **Raju** and **Anita**. Use a ternary expression 
 to save **“Registered”** or **“Not registered”** based on whether **Arun** is in the list.
  Display the saved result'''
