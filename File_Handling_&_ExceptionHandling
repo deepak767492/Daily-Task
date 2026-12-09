@@ -1,0 +1,693 @@
+'''Python Assignments_File Handling & Exception Handling
+
+
+Part 1: File Handling '''
+
+'''1. Create a file named college.txt and write your college name, department and year of study into it.'''
+with open("college.txt", "w") as f:
+    f.write("Bharathiar University\n")
+    f.write("Commerce Department\n")
+    f.write("Final Year")
+
+print("File 'college.txt' created and data written successfully.")
+
+'''2. Write a program to read a file and display its content in lowercase.'''
+with open("college.txt", "r") as f:
+    content = f.read()
+    print(content.lower())
+
+'''3. Create a file containing 10 city names and display the names one by one.'''
+cities = ["New York", "Los Angeles", "Chicago", "Houston", "Phoenix", "Philadelphia", "San Antonio", "San Diego", "Dallas", "San Jose"]
+with open("cities.txt", "w") as f:
+    for city in cities:
+        f.write(city + "\n")
+
+with open("cities.txt", "r") as f:
+    for line in f:
+        print(line.strip())
+
+
+'''4. Write a program to count the number of lines in a given text file.'''
+
+with open("college.txt", "r") as f:
+    lines = f.readlines()
+    count = len(lines)
+
+print("Number of lines:", count)
+
+
+'''5. Create a file containing five numbers and calculate their sum by reading the file.'''
+with open("numbers.txt", "w") as f:
+    f.write("45\n")
+    f.write("12\n")
+    f.write("78\n")
+    f.write("5\n")
+    f.write("30\n")
+
+total = 0
+with open("numbers.txt", "r") as f:
+    for line in f:
+        num = int(line)
+        total += num
+print("Sum of five numbers:", total)
+
+'''6. Write a program to read a file and display only the words that start with the letter 'A'.'''
+
+with open("words.txt", "w") as f:
+    f.write("Apple Banana\n")
+    f.write("Ant Orange\n")
+    f.write("Animal Cat\n")
+    f.write("Amazing Python\n")
+
+
+with open("words.txt", "r") as f:
+    for line in f:
+        words = line.split()
+
+
+        for word in words:
+            if word.startswith("A"):
+                print(word)
+
+'''7. Create a file named shopping.txt and store five shopping items. Add three more items without deleting the existing content.'''
+
+with open("shopping.txt", "w") as f:
+    f.write("Rice\n")
+    f.write("Sugar\n")
+    f.write("Milk\n")
+    f.write("Bread\n")
+    f.write("Eggs\n")
+
+
+with open("shopping.txt", "a") as f:
+    f.write("Butter\n")
+    f.write("Apples\n")
+    f.write("Tea\n")
+
+
+with open("shopping.txt", "r") as f:
+    print(f.read())
+
+
+'''8. Write a program to find the smallest number from numbers stored in a text file.'''
+
+
+with open("numbers.txt", "r") as f:
+    numbers = []
+
+    for line in f:
+        num = int(line)
+        numbers.append(num)
+
+smallest = min(numbers)
+
+print("Smallest number:", smallest)
+
+'''9. Read a text file and count the number of uppercase and lowercase letters.'''
+with open("text.txt", "w") as f:
+    f.write("Hello Python Programming")
+
+uppercase = 0
+lowercase = 0
+
+with open("text.txt", "r") as f:
+    content = f.read()
+
+    for char in content:
+        if char.isupper():
+            uppercase += 1
+        elif char.islower():
+            lowercase += 1
+
+print("Uppercase letters:", uppercase)
+print("Lowercase letters:", lowercase)
+'''10. Write a program to search for a student's name in a file and display its line number.'''
+with open("students.txt", "w") as f:
+    f.write("Rahul\n")
+    f.write("Anita\n")
+    f.write("Dipa\n")
+    f.write("Ravi\n")
+
+search_name = input("Enter student name to search: ")
+
+found = False
+
+with open("students.txt", "r") as f:
+    for line_number, line in enumerate(f, start=1):
+        if line.strip().lower() == search_name.lower():
+            print("Student found at line number:", line_number)
+            found = True
+
+if not found:
+    print("Student not found")
+'''11. Create two files containing different names. Combine their contents into a third file.'''
+with open("file1.txt", "w") as f:
+    f.write("Rahul\nAnita\n")
+
+with open("file2.txt", "w") as f:
+    f.write("Dipa\nRavi\n")
+
+with open("file1.txt", "r") as f1:
+    data1 = f1.read()
+
+with open("file2.txt", "r") as f2:
+    data2 = f2.read()
+
+with open("file3.txt", "w") as f3:
+    f3.write(data1)
+    f3.write(data2)
+
+print("Files combined successfully")
+'''12. Write a program to copy only even numbers from one file into another file.'''
+with open("numbers.txt", "w") as f:
+    f.write("10\n15\n20\n25\n30\n35\n")
+
+with open("numbers.txt", "r") as f:
+    with open("even.txt", "w") as f2:
+        for line in f:
+            num = int(line)
+            if num % 2 == 0:
+                f2.write(str(num) + "\n")
+
+print("Even numbers copied successfully")
+'''13. Read a file containing student names and marks. Display the names of students who scored more than 60.'''
+with open("marks.txt", "w") as f:
+    f.write("Rahul 75\n")
+    f.write("Anita 55\n")
+    f.write("Dipa 85\n")
+    f.write("Ravi 45\n")
+
+with open("marks.txt", "r") as f:
+    for line in f:
+        name, marks = line.split()
+        if int(marks) > 60:
+            print(name)
+'''14. Write a program to replace a specific word in a file with a new word and save the updated content.'''
+with open("text.txt", "w") as f:
+    f.write("Python is a good programming language")
+
+old_word = input("Enter word to replace: ")
+new_word = input("Enter new word: ")
+
+with open("text.txt", "r") as f:
+    content = f.read()
+
+content = content.replace(old_word, new_word)
+
+with open("text.txt", "w") as f:
+    f.write(content)
+
+print("Updated content:")
+print(content)
+'''15. Read a text file and display the words in alphabetical order.'''
+
+with open("words.txt", "w") as f:
+    f.write("banana apple mango orange")
+
+with open("words.txt", "r") as f:
+    content = f.read()
+
+words = content.split()
+words.sort(key=str.lower)
+
+print("Words in alphabetical order:")
+
+for word in words:
+    print(word)
+
+'''Part 2: Exception Handling '''
+
+
+
+
+'''16. Write a program to accept two numbers and handle division by zero.'''
+try:
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    result = num1 / num2
+
+    print("Division result:", result)
+
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero")
+
+except ValueError:
+    print("Please enter valid numbers")
+'''17. Accept a user's age and handle invalid input using ValueError.'''
+try:
+    age = int(input("Enter your age: "))
+    print("Your age is:", age)
+
+except ValueError:
+    print("Error: Please enter a valid age")
+'''18. Write a program to access the 10th element of a list containing only five elements. Handle the exception.'''
+numbers = [10, 20, 30, 40, 50]
+
+try:
+    print("10th element:", numbers[9])
+
+except IndexError:
+    print("Error: List index is out of range")
+'''19. Create a program that accepts a number and calculates its square. Handle invalid input.'''
+try:
+    num = float(input("Enter a number: "))
+    square = num ** 2
+
+    print("Square:", square)
+
+except ValueError:
+    print("Error: Please enter a valid number")
+'''20. Write a program to access a dictionary key that does not exist and handle KeyError.'''
+student = {
+    "name": "Rahul",
+    "age": 22,
+    "marks": 85
+}
+
+try:
+    print(student["department"])
+
+except KeyError:
+    print("Error: Dictionary key does not exist")
+'''21. Create a calculator that handles invalid numeric input and division by zero.'''
+try:
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    operator = input("Enter operator (+, -, *, /): ")
+
+    if operator == "+":
+        print("Result:", num1 + num2)
+
+    elif operator == "-":
+        print("Result:", num1 - num2)
+
+    elif operator == "*":
+        print("Result:", num1 * num2)
+
+    elif operator == "/":
+        print("Result:", num1 / num2)
+
+    else:
+        print("Invalid operator")
+
+except ValueError:
+    print("Please enter valid numbers")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+'''22. Write a program to convert five user-entered values into integers. Handle invalid values without stopping the remaining conversions.'''
+for i in range(5):
+    try:
+        value = input("Enter a value: ")
+        num = int(value)
+
+        print("Converted integer:", num)
+
+    except ValueError:
+        print("Invalid value. Please enter an integer.")
+'''23. Create a program that accepts a username and raises a ValueError if it contains numbers.'''
+try:
+    username = input("Enter username: ")
+
+    if any(char.isdigit() for char in username):
+        raise ValueError("Username should not contain numbers")
+
+    print("Valid username:", username)
+
+except ValueError as e:
+    print("Error:", e)
+'''24. Write a program using try, except, else, and finally to perform an arithmetic operation.'''
+try:
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    result = num1 + num2
+
+except ValueError:
+    print("Invalid input. Enter numbers only.")
+
+except Exception as e:
+    print("Error:", e)
+
+else:
+    print("Addition result:", result)
+
+finally:
+    print("Program execution completed")
+'''25. Create a custom exception called InvalidAgeError. Raise it when the entered age is less than 18.'''
+class InvalidAgeError(Exception):
+    pass
+
+try:
+    age = int(input("Enter your age: "))
+
+    if age < 18:
+        raise InvalidAgeError("Age must be 18 or above")
+
+    print("You are eligible")
+
+except InvalidAgeError as e:
+    print("Error:", e)
+
+except ValueError:
+    print("Please enter a valid age")
+'''26. Write a program that accepts a list of numbers and handles TypeError when an invalid data type is encountered.'''
+numbers = [10, 20, "Hello", 30, 40]
+
+try:
+    total = 0
+
+    for num in numbers:
+        total += num
+
+    print("Total:", total)
+
+except TypeError:
+    print("Error: Invalid data type encountered")
+'''27. Create a custom exception called InsufficientBalanceError and use it in a simple money withdrawal program.'''
+
+class InsufficientBalanceError(Exception):
+    pass
+
+balance = 5000
+
+try:
+    amount = float(input("Enter withdrawal amount: "))
+
+    if amount <= 0:
+        raise ValueError("Amount must be greater than zero")
+
+    if amount > balance:
+        raise InsufficientBalanceError("Insufficient balance")
+
+    balance -= amount
+
+    print("Withdrawal successful")
+    print("Remaining balance:", balance)
+
+except InsufficientBalanceError as e:
+    print("Error:", e)
+
+except ValueError as e:
+    print("Error:", e)
+
+
+'''Part 3: Combined Practical Tasks '''
+
+
+
+'''28. Student Attendance Recorder
+
+Accept student names and attendance status (Present/Absent). Store the details in a file and display all attendance records.'''
+with open("attendance.txt", "a") as f:
+    n = int(input("Enter number of students: "))
+
+    for i in range(n):
+        name = input("Enter student name: ")
+        status = input("Enter attendance (Present/Absent): ")
+
+        f.write(name + " - " + status + "\n")
+
+print("\nAttendance Records:")
+
+with open("attendance.txt", "r") as f:
+    print(f.read())
+'''29. Daily Task Manager
+
+Allow users to enter their daily tasks and save them in a file. Provide an option to view all previously saved tasks.'''
+while True:
+    print("\n1. Add Task")
+    print("2. View Tasks")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        task = input("Enter your daily task: ")
+
+        with open("tasks.txt", "a") as f:
+            f.write(task + "\n")
+
+        print("Task saved successfully")
+
+    elif choice == "2":
+        try:
+            with open("tasks.txt", "r") as f:
+                print("\nYour Tasks:")
+                print(f.read())
+
+        except FileNotFoundError:
+            print("No tasks found")
+
+    elif choice == "3":
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice")
+'''30. Number Analyzer
+
+Accept numbers from a user and save them in a file. Read the file and display the largest, smallest and average values. Handle invalid inputs.'''
+numbers = []
+
+while True:
+    try:
+        n = int(input("How many numbers do you want to enter? "))
+        if n <= 0:
+            print("Enter a positive count")
+            continue
+        break
+
+    except ValueError:
+        print("Please enter a valid integer")
+
+for i in range(n):
+    try:
+        num = float(input("Enter a number: "))
+        numbers.append(num)
+
+    except ValueError:
+        print("Invalid input. Try again.")
+
+with open("numbers.txt", "w") as f:
+    for num in numbers:
+        f.write(str(num) + "\n")
+
+if numbers:
+    with open("numbers.txt", "r") as f:
+        values = [float(line) for line in f]
+
+    print("Largest number:", max(values))
+    print("Smallest number:", min(values))
+    print("Average:", sum(values) / len(values))
+else:
+    print("No valid numbers entered")
+'''31. Simple Banking Application
+
+Store account holder details and balance in a file. Allow users to deposit and withdraw money. Handle invalid amounts and insufficient balance.'''
+import os
+
+filename = "bank.txt"
+
+if os.path.exists(filename):
+    with open(filename, "r") as f:
+        name = f.readline().strip()
+        balance = float(f.readline())
+else:
+    name = input("Enter account holder name: ")
+    balance = 0.0
+
+while True:
+    print("\n1. Deposit")
+    print("2. Withdraw")
+    print("3. Check Balance")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    try:
+        if choice == "1":
+            amount = float(input("Enter deposit amount: "))
+
+            if amount <= 0:
+                raise ValueError("Amount must be positive")
+
+            balance += amount
+            print("Deposit successful")
+
+        elif choice == "2":
+            amount = float(input("Enter withdrawal amount: "))
+
+            if amount <= 0:
+                raise ValueError("Amount must be positive")
+
+            if amount > balance:
+                print("Insufficient balance")
+            else:
+                balance -= amount
+                print("Withdrawal successful")
+
+        elif choice == "3":
+            print("Account holder:", name)
+            print("Available balance:", balance)
+
+        elif choice == "4":
+            break
+
+        else:
+            print("Invalid choice")
+
+    except ValueError as e:
+        print("Error:", e)
+
+    with open(filename, "w") as f:
+        f.write(name + "\n")
+        f.write(str(balance))
+'''32. Movie Collection Manager
+
+Store movie names and release years in a file. Allow users to add movies, view all movies and search for a particular movie.'''
+while True:
+    print("\n1. Add Movie")
+    print("2. View Movies")
+    print("3. Search Movie")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        name = input("Enter movie name: ")
+
+        try:
+            year = int(input("Enter release year: "))
+
+            with open("movies.txt", "a") as f:
+                f.write(name + "," + str(year) + "\n")
+
+            print("Movie added successfully")
+
+        except ValueError:
+            print("Enter a valid year")
+
+    elif choice == "2":
+        try:
+            with open("movies.txt", "r") as f:
+                print(f.read())
+
+        except FileNotFoundError:
+            print("No movies found")
+
+    elif choice == "3":
+        search = input("Enter movie name to search: ")
+        found = False
+
+        try:
+            with open("movies.txt", "r") as f:
+                for line in f:
+                    name, year = line.strip().split(",")
+
+                    if name.lower() == search.lower():
+                        print("Movie:", name)
+                        print("Release year:", year)
+                        found = True
+
+            if not found:
+                print("Movie not found")
+
+        except FileNotFoundError:
+            print("No movie file found")
+
+    elif choice == "4":
+        break
+
+    else:
+        print("Invalid choice")
+'''33. Exam Result Management
+
+Accept student names and marks for three subjects. Calculate total and average marks and save the results in a file. Handle invalid marks.'''
+try:
+    name = input("Enter student name: ")
+
+    marks = []
+
+    for i in range(3):
+        mark = float(input(f"Enter subject {i+1} marks: "))
+
+        if mark < 0 or mark > 100:
+            raise ValueError("Marks must be between 0 and 100")
+
+        marks.append(mark)
+
+    total = sum(marks)
+    average = total / 3
+
+    with open("results.txt", "a") as f:
+        f.write("Name: " + name + "\n")
+        f.write("Total: " + str(total) + "\n")
+        f.write("Average: " + str(average) + "\n\n")
+
+    print("Total marks:", total)
+    print("Average marks:", average)
+
+except ValueError as e:
+    print("Error:", e)
+'''34. Password Storage Application
+
+Accept usernames and passwords from users and store them in a file. Validate password length and handle invalid entries using exception handling.'''
+try:
+    username = input("Enter username: ")
+    password = input("Enter password: ")
+
+    if len(password) < 8:
+        raise ValueError("Password must contain at least 8 characters")
+
+    with open("passwords.txt", "a") as f:
+        f.write(username + "," + password + "\n")
+
+    print("Username and password saved successfully")
+
+except ValueError as e:
+    print("Error:", e)
+'''35. Simple Billing System
+
+Accept product names, quantities and prices. Calculate the final bill and save the bill details in a text file. Handle invalid quantities and prices.'''
+
+total_bill = 0
+
+try:
+    n = int(input("Enter number of products: "))
+
+    if n <= 0:
+        raise ValueError("Enter a positive number of products")
+
+    with open("bill.txt", "w") as f:
+        f.write("----- Shopping Bill -----\n")
+
+        for i in range(n):
+            name = input("Enter product name: ")
+            quantity = int(input("Enter quantity: "))
+            price = float(input("Enter price: "))
+
+            if quantity <= 0 or price < 0:
+                raise ValueError("Invalid quantity or price")
+
+            amount = quantity * price
+            total_bill += amount
+
+            f.write(
+                name + " | " +
+                str(quantity) + " | " +
+                str(price) + " | " +
+                str(amount) + "\n"
+            )
+
+        f.write("-------------------------\n")
+        f.write("Total Bill: " + str(total_bill))
+
+    print("\nTotal Bill:", total_bill)
+    print("Bill saved successfully")
+
+except ValueError as e:
+    print("Error:", e)
+
